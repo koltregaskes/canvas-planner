@@ -4,7 +4,7 @@ This document explains how the Canvas Planner works today and where it is headed
 
 ## High-level picture
 - **Frontend (today):** A static HTML/CSS/JS canvas with futuristic styling. Cards are draggable, filterable, and can be created via a form. Layout saves to `localStorage`.
-- **Backend (today):** A tiny Node HTTP server (no external deps) serving static files and a starter `/api/tasks` endpoint. New tasks are stored in `data/tasks.json`.
+- **Backend (today):** A tiny Node HTTP server (no external deps) serving static files and a starter `/api/tasks` endpoint. New tasks are stored in the private runtime file. On Windows that is `%LOCALAPPDATA%\MyData\canvas-planner\tasks.json`. The repo file `data/tasks.json` stays the demo seed.
 - **Frontend (planned):** Upgrade to React/Next.js with a canvas helper (Konva or similar) for richer zoom/pan and nesting. Keep the 2026 aesthetic, motion, and accessibility in mind.
 - **Backend (planned):** Node.js with typed routes, webhooks, and background sync workers. Consider NestJS for structure if the project grows.
 - **Data sync:**
@@ -21,7 +21,7 @@ This document explains how the Canvas Planner works today and where it is headed
 
 ## Key flows
 1. **Serve & view (today):** Node serves static assets and `/api/tasks`. The browser renders tasks and saves layout locally. If no API is reachable (e.g., GitHub Pages), the UI loads demo tasks from `public/data/tasks.json` and any drafts stored in `localStorage`.
-2. **Create (today):** Form POSTs to `/api/tasks`; the server validates fields and writes them to `data/tasks.json`.
+2. **Create (today):** Form POSTs to `/api/tasks`; the server validates fields and writes them to the private runtime file. It does not write the demo seed.
 3. **Ingest & normalize (planned):** Sync service fetches tasks from Notion/Todoist, normalizes them into UnifiedTask, and stores them.
 4. **Canvas render (planned):** React canvas reads UnifiedTask plus LayoutState, renders draggable nested boxes, and persists layout changes to the backend.
 5. **Edit/create (planned):**
